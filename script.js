@@ -1,6 +1,6 @@
 // 環保小島：初學者版主程式
 // 已填入你先前提供的 Teachable Machine 模型網址。
-const MODEL_URL = "https://teachablemachine.withgoogle.com/models/iABirI9qd/";
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/-cTwDU-Rn/";
 // Firebase 雲端連線設定
 const firebaseConfig = {
   apiKey: "AIzaSyAa13in918MwOd4EMqowL-oZ_U-HG7PRgc",
