@@ -725,7 +725,13 @@ showKnowledge(category);
 
 $("scanStatus").textContent =
   "辨識完成！先閱讀下方知識，再挑戰測驗。";
+} catch(err) {
+  console.error(err);
 
+  $("scanStatus").textContent =
+    "辨識時發生問題，請再試一次。";
+}
+}
 
 function mapLabel(label) {
   const s = String(label).trim();
