@@ -659,7 +659,26 @@ async function predictImage(){
 
     const best = predictions[0];
     const category = mapLabel(best.className);
+// 信心度低於 50%，或分類名稱不符合預期
+if (category === "無法判別" || best.probability < 0.5) {
+  currentCategory = null;
 
+  $("predictionResult").classList.remove("hidden");
+
+  $("predictionResult").innerHTML = `
+    <h3>無法判別</h3>
+    <p>目前無法確認垃圾分類，請重新拍攝或上傳圖片。</p>
+    <p>信心度：${(best.probability * 100).toFixed(1)}%</p>
+  `;
+
+  $("knowledgePanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+
+  $("scanStatus").textContent =
+    "辨識信心度不足，請重新拍攝。";
+
+  return;
+}
     currentCategory = category;
 
     saveData.totalRecognitions =
