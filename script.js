@@ -721,15 +721,28 @@ async function predictImage(){
   }
 }
 
+
 function mapLabel(label){
-  const s=String(label).toLowerCase();
-  if(/紙|paper|cardboard/.test(s))return "紙類";
-  if(/塑膠|寶特瓶|瓶|plastic|pet/.test(s))return "塑膠類";
-  if(/鋁|金屬|鐵|metal|can/.test(s))return "金屬類";
-  if(/玻璃|glass/.test(s))return "玻璃類";
-  if(/廚餘|食物|food|organic/.test(s))return "廚餘";
+  const s = String(label).toLowerCase().trim();
+
+  // 紙餐具必須優先判斷，避免被歸類成紙類
+  if(/紙餐具/.test(s)) return "紙餐具";
+
+  if(/紙類|paper|cardboard/.test(s)) return "紙類";
+
+  if(/塑膠|plastic|pet/.test(s)) return "塑膠";
+
+  if(/鋁箔|鐵罐|金屬|metal|can/.test(s)) {
+    return "鋁箔，鐵罐";
+  }
+
+  if(/玻璃|glass/.test(s)) return "玻璃類";
+
+  if(/廚餘|食物|food|organic/.test(s)) return "廚餘";
+
   return "一般垃圾";
 }
+
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 function showKnowledge(category) {
