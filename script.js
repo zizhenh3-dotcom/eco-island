@@ -707,19 +707,7 @@ if (category === "無法判別" || best.probability < 0.5) {
       showModal("reportModal");
     });
 
-   // 檢查是否無法判別
-if (category === "無法判別") {
-  $("scanStatus").textContent =
-    "無法判別，請重新拍攝或上傳圖片。";
-
-  $("predictionResult").innerHTML = `
-    <h3>無法判別</h3>
-    <p>目前無法確認垃圾分類，請更換角度或重新拍攝。</p>
-  `;
-
-  return;
-}
-
+  
 // 正常顯示分類知識
 showKnowledge(category);
 
