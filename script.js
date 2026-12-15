@@ -688,18 +688,24 @@ async function predictImage(){
       showModal("reportModal");
     });
 
-    showKnowledge(category);
+   // 檢查是否無法判別
+if (category === "無法判別") {
+  $("scanStatus").textContent =
+    "無法判別，請重新拍攝或上傳圖片。";
 
-    $("scanStatus").textContent =
-      "辨識完成！先閱讀下方知識，再挑戰測驗。";
+  $("predictionResult").innerHTML = `
+    <h3>無法判別</h3>
+    <p>目前無法確認垃圾分類，請更換角度或重新拍攝。</p>
+  `;
 
-  }catch(err){
-    console.error(err);
-
-    $("scanStatus").textContent =
-      "辨識時發生問題，請再試一次。";
-  }
+  return;
 }
+
+// 正常顯示分類知識
+showKnowledge(category);
+
+$("scanStatus").textContent =
+  "辨識完成！先閱讀下方知識，再挑戰測驗。";
 
 
 function mapLabel(label) {
@@ -711,7 +717,7 @@ function mapLabel(label) {
   if (s === "塑膠") return "塑膠";
   if (s === "鋁箔，鐵罐") return "鋁箔，鐵罐";
 
-  return "一般垃圾";
+  return "無法判別";
 }
 
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
